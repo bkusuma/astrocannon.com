@@ -1,0 +1,24 @@
+label: Artifact Section
+icon: cube
+description: "Act IV — The Artifact. Interactive 3D viewer with schematic overlay."
+value:
+  _component: page-sections/acts/artifact-section
+  eyebrow: Act IV
+  heading: The Artifact
+  body: "<p>Now the artifact stands before you in full measure.</p>"
+  alignment: center
+  sectionHeight: cinematic
+  accentIntensity: medium
+  starDensity: sparse
+  overlayMode: vignette
+preview:
+  text:
+    - Artifact Section
+  subtext:
+    - key: heading
+  icon: cube
+picker_preview:
+  text: Artifact Section
+  subtext: "Act IV — Interactive 3D viewer with schematic overlay."
+_inputs_from_glob:
+  - /src/components/page-sections/acts/artifact-section/artifact-section.cloudcannon.inputs.yml

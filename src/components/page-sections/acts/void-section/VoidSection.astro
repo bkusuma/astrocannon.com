@@ -1,0 +1,68 @@
+---
+import ActBase from "../_ActBase.astro";
+
+const {
+  eyebrow = "",
+  heading = "",
+  body = "",
+  image,
+  alignment = "center",
+  sectionHeight = "standard",
+  accentIntensity = "subtle",
+  starDensity = "sparse",
+  overlayMode = "none",
+  useDefaultEditableBinding = false,
+  _component,
+  class: className,
+  ...htmlAttributes
+} = Astro.props;
+---
+
+<ActBase
+  eyebrow={eyebrow}
+  heading={heading}
+  body={body}
+  alignment={alignment}
+  sectionHeight={sectionHeight}
+  accentIntensity={accentIntensity}
+  starDensity={starDensity}
+  overlayMode={overlayMode}
+  actNumber={1}
+  headingLevel="h1"
+  class:list={["void-section", className]}
+/>
+
+<style>
+  @layer page-sections {
+    :global(.void-section) {
+      :global(.act-heading) {
+        opacity: 0;
+        transform: translateY(1rem);
+        animation: void-reveal var(--ac-duration-slow, 1.2s) var(--ac-ease-out) 0.3s forwards;
+      }
+
+      :global(.act-body) {
+        opacity: 0;
+        animation: void-reveal var(--ac-duration-slow, 1.2s) var(--ac-ease-out) 0.8s forwards;
+      }
+    }
+
+    @keyframes void-reveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      :global(.void-section) {
+        :global(.act-heading),
+        :global(.act-body) {
+          opacity: 1;
+          transform: none;
+          animation: none;
+        }
+      }
+    }
+  }
+</style>

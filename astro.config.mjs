@@ -1,4 +1,5 @@
 import sitemap from "@astrojs/sitemap";
+import react from "@astrojs/react";
 import editableRegions from "@cloudcannon/editable-regions/astro-integration";
 import icon from "astro-icon";
 import { defineConfig } from "astro/config";
@@ -11,7 +12,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://example.com", // TODO: Update to your production URL
+  site: "https://astrocannon.com",
   build: {
     inlineStylesheets: "always",
   },
@@ -22,7 +23,7 @@ export default defineConfig({
     port: 4321,
   },
   image: {
-    domains: ["picsum.photos"],
+    domains: [],
   },
   integrations: [
     {
@@ -51,6 +52,7 @@ export default defineConfig({
         },
       },
     },
+    react(),
     editableRegions(),
     icon({
       iconDir: path.resolve(__dirname, "src/icons"),
@@ -69,11 +71,6 @@ export default defineConfig({
     }),
     sitemap({
       filter: (page) => {
-        // Always exclude component library from sitemap if disabled
-        if (process.env.DISABLE_COMPONENT_LIBRARY === "true") {
-          return !page.includes("/component-docs");
-        }
-        // If not disabled, still exclude from sitemap (existing behavior)
         return !page.includes("/component-docs");
       },
     }),

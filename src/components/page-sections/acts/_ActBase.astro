@@ -1,0 +1,237 @@
+---
+export interface Props {
+  eyebrow?: string;
+  heading?: string;
+  body?: string;
+  image?: string;
+  alignment?: "left" | "center" | "right";
+  sectionHeight?: "standard" | "tall" | "cinematic";
+  accentIntensity?: "subtle" | "medium" | "intense";
+  starDensity?: "none" | "sparse" | "dense" | "overwhelming";
+  overlayMode?: "none" | "vignette" | "gradient-top" | "gradient-bottom";
+  actNumber: number;
+  headingLevel?: "h1" | "h2";
+  class?: string;
+  accentColor?: string;
+}
+
+const {
+  eyebrow = "",
+  heading = "",
+  body = "",
+  alignment = "center",
+  sectionHeight = "standard",
+  accentIntensity = "subtle",
+  starDensity = "sparse",
+  overlayMode = "none",
+  actNumber,
+  headingLevel = "h2",
+  class: className,
+  accentColor = "amber",
+} = Astro.props;
+
+const HeadingTag = headingLevel;
+
+const starCount = {
+  none: 0,
+  sparse: 40,
+  dense: 120,
+  overwhelming: 300,
+}[starDensity];
+
+const intensityValue = {
+  subtle: 0.15,
+  medium: 0.35,
+  intense: 0.6,
+}[accentIntensity];
+---
+
+<section
+  class:list={[
+    "act-section",
+    `act-${actNumber}`,
+    `align-${alignment}`,
+    `height-${sectionHeight}`,
+    `overlay-${overlayMode}`,
+    `accent-${accentColor}`,
+    className,
+  ]}
+  aria-label={heading || `Act ${actNumber}`}
+  style={`--accent-intensity: ${intensityValue}; --star-count: ${starCount};`}
+>
+  <div class="act-stars" aria-hidden="true">
+    <svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      {Array.from({ length: starCount }, (_, i) => {
+        const x = ((i * 997 + 127) % 1000);
+        const y = ((i * 991 + 313) % 1000);
+        const r = 0.3 + ((i * 7) % 10) / 10;
+        const opacity = 0.2 + ((i * 13) % 10) / 12;
+        return <circle cx={x} cy={y} r={r} fill="white" opacity={opacity} />;
+      })}
+    </svg>
+  </div>
+
+  <div class="act-overlay" aria-hidden="true"></div>
+
+  <div class="act-accent" aria-hidden="true"></div>
+
+  <div class="act-content">
+    {eyebrow && (
+      <p class="act-eyebrow" data-prop="eyebrow">{eyebrow}</p>
+    )}
+    <HeadingTag class="act-heading" data-prop="heading">
+      {heading}
+    </HeadingTag>
+    {body && (
+      <div class="act-body" data-prop="body" set:html={body} />
+    )}
+    <slot />
+  </div>
+</section>
+
+<style>
+  @layer page-sections {
+    .act-section {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--space-black);
+      color: var(--gray-1);
+
+      &.height-standard {
+        min-height: 100vh;
+      }
+
+      &.height-tall {
+        min-height: 100vh;
+        padding-block: 15vh;
+      }
+
+      &.height-cinematic {
+        min-height: 100vh;
+        padding-block: 20vh;
+      }
+    }
+
+    .act-stars {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+
+      svg {
+        width: 100%;
+        height: 100%;
+      }
+    }
+
+    .act-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+
+      .overlay-vignette & {
+        background: radial-gradient(ellipse at center, transparent 40%, var(--space-black) 100%);
+      }
+
+      .overlay-gradient-top & {
+        background: linear-gradient(to bottom, var(--space-black) 0%, transparent 40%, transparent 100%);
+      }
+
+      .overlay-gradient-bottom & {
+        background: linear-gradient(to top, var(--space-black) 0%, transparent 40%, transparent 100%);
+      }
+    }
+
+    .act-accent {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: var(--accent-intensity, 0.15);
+
+      .accent-amber & {
+        background: radial-gradient(ellipse at 50% 60%, var(--amber-600), transparent 70%);
+      }
+
+      .accent-cyan & {
+        background: radial-gradient(ellipse at 50% 60%, var(--cyan-700), transparent 70%);
+      }
+
+      .accent-violet & {
+        background: radial-gradient(ellipse at 50% 60%, var(--violet-700), transparent 70%);
+      }
+    }
+
+    .act-content {
+      position: relative;
+      z-index: 2;
+      max-width: 48rem;
+      margin-inline: auto;
+      padding-inline: var(--spacing-lg);
+      padding-block: var(--spacing-4xl);
+
+      .align-center & {
+        text-align: center;
+      }
+
+      .align-left & {
+        text-align: left;
+      }
+
+      .align-right & {
+        text-align: right;
+      }
+    }
+
+    .act-eyebrow {
+      font-size: var(--font-size-xs);
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--amber-400);
+      margin-block-end: var(--spacing-sm);
+    }
+
+    .act-heading {
+      font-family: var(--font-headings);
+      font-size: var(--font-size-heading-2xl);
+      font-weight: 300;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+      color: var(--gray-0);
+      margin-block-end: var(--spacing-xl);
+    }
+
+    .act-body {
+      font-size: var(--font-size-lg);
+      line-height: 1.7;
+      color: var(--gray-3);
+      max-width: 38rem;
+
+      .align-center & {
+        margin-inline: auto;
+      }
+
+      :global(p) {
+        margin-block-end: var(--spacing-md);
+
+        &:last-child {
+          margin-block-end: 0;
+        }
+      }
+    }
+
+    @media (width < 640px) {
+      .act-heading {
+        font-size: var(--font-size-heading-xl);
+      }
+
+      .act-body {
+        font-size: var(--font-size-md);
+      }
+    }
+  }
+</style>

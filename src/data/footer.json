@@ -1,33 +1,16 @@
 {
   "logoSource": "/images/logo.svg",
-  "logoAlt": "Logo",
+  "logoAlt": "Astrocannon",
   "links": [
     {
       "name": "Home",
       "path": "/"
     },
     {
-      "name": "Why",
-      "path": "/why/"
-    },
-    {
-      "name": "Blog",
-      "path": "/blog/"
+      "name": "Credits",
+      "path": "/credits/"
     }
   ],
-  "socials": [
-    {
-      "icon": "social/github",
-      "link": "https://github.com"
-    },
-    {
-      "icon": "social/x",
-      "link": "https://twitter.com"
-    },
-    {
-      "icon": "social/linkedin",
-      "link": "https://linkedin.com"
-    }
-  ],
-  "footerText": "© 2026 All rights reserved."
+  "socials": [],
+  "footerText": "\"Astro Laser Cannon\" by KAI-M0ZZ4 — CC BY 4.0. Modified for web presentation. © 2026 Astrocannon."
 }

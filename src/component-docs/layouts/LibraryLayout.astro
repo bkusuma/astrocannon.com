@@ -32,6 +32,7 @@ const contentSections = props.frontmatter?.contentSections || [];
       name="viewport"
       content="width=device-width"
     />
+    <meta name="robots" content="noindex" />
     <link
       rel="icon"
       type="image/svg+xml"
@@ -74,9 +75,5 @@ const contentSections = props.frontmatter?.contentSections || [];
         <slot />
       </main>
     </CustomSection>
-    <script>
-      import "@choctawnationofoklahoma/lite-vimeo";
-      import "@justinribeiro/lite-youtube";
-    </script>
   </body>
 </html>

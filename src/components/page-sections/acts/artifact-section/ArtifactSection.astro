@@ -1,0 +1,78 @@
+---
+import ActBase from "../_ActBase.astro";
+import ArtifactViewer from "@components/islands/ArtifactViewer";
+
+const {
+  eyebrow = "",
+  heading = "",
+  body = "",
+  image,
+  alignment = "center",
+  sectionHeight = "cinematic",
+  accentIntensity = "medium",
+  starDensity = "sparse",
+  overlayMode = "vignette",
+  useDefaultEditableBinding = false,
+  _component,
+  class: className,
+  ...htmlAttributes
+} = Astro.props;
+---
+
+<ActBase
+  eyebrow={eyebrow}
+  heading={heading}
+  body={body}
+  alignment={alignment}
+  sectionHeight={sectionHeight}
+  accentIntensity={accentIntensity}
+  starDensity={starDensity}
+  overlayMode={overlayMode}
+  actNumber={4}
+  headingLevel="h2"
+  class:list={["artifact-section", className]}
+  accentColor="amber"
+>
+  <div class="artifact-island">
+    <ArtifactViewer
+      client:visible={{ rootMargin: "200px" }}
+      modelSrc="/models/astro-laser-cannon.glb"
+      posterSrc="/images/cannon-poster.webp"
+      alt="The Astro Laser Cannon artifact — a detailed sci-fi weapon model with amber energy chambers and precision rails"
+    />
+  </div>
+
+  <p class="artifact-attribution">
+    "<a href="https://skfb.ly/psGCt" target="_blank" rel="noopener noreferrer">Astro Laser Cannon</a>"
+    by KAI-M0ZZ4 is licensed under
+    <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.
+    Modified for web presentation and performance optimization.
+  </p>
+</ActBase>
+
+<style>
+  @layer page-sections {
+    .artifact-island {
+      margin-block: var(--spacing-2xl);
+      width: 100%;
+    }
+
+    .artifact-attribution {
+      font-size: var(--font-size-xs);
+      color: var(--gray-5);
+      text-align: center;
+      margin-block-start: var(--spacing-lg);
+      line-height: 1.6;
+    }
+
+    .artifact-attribution a {
+      color: var(--amber-400);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .artifact-attribution a:hover {
+      color: var(--amber-300);
+    }
+  }
+</style>

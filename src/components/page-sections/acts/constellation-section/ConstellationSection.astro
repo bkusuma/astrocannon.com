@@ -1,0 +1,161 @@
+---
+import ActBase from "../_ActBase.astro";
+
+const {
+  eyebrow = "",
+  heading = "",
+  body = "",
+  image,
+  alignment = "center",
+  sectionHeight = "tall",
+  accentIntensity = "intense",
+  starDensity = "overwhelming",
+  overlayMode = "none",
+  useDefaultEditableBinding = false,
+  _component,
+  class: className,
+  ...htmlAttributes
+} = Astro.props;
+
+/* Star positions for the constellation bloom animation */
+const constellationStars = [
+  { cx: 500, cy: 500, r: 3 },
+  { cx: 350, cy: 350, r: 2 },
+  { cx: 650, cy: 320, r: 2 },
+  { cx: 280, cy: 550, r: 1.8 },
+  { cx: 720, cy: 580, r: 1.8 },
+  { cx: 420, cy: 250, r: 1.5 },
+  { cx: 580, cy: 230, r: 1.5 },
+  { cx: 200, cy: 420, r: 1.5 },
+  { cx: 800, cy: 440, r: 1.5 },
+  { cx: 320, cy: 680, r: 1.3 },
+  { cx: 680, cy: 700, r: 1.3 },
+  { cx: 150, cy: 300, r: 1 },
+  { cx: 850, cy: 280, r: 1 },
+  { cx: 500, cy: 150, r: 1 },
+  { cx: 100, cy: 600, r: 1 },
+  { cx: 900, cy: 620, r: 1 },
+  { cx: 450, cy: 780, r: 1 },
+  { cx: 550, cy: 800, r: 1 },
+];
+
+/* Lines connecting stars for the constellation pattern */
+const constellationLines = [
+  [0, 1], [0, 2], [0, 3], [0, 4],
+  [1, 5], [2, 6], [1, 7], [2, 8],
+  [3, 9], [4, 10], [5, 11], [6, 12],
+  [5, 13], [6, 13], [7, 14], [8, 15],
+  [9, 16], [10, 17],
+];
+---
+
+<ActBase
+  eyebrow={eyebrow}
+  heading={heading}
+  body={body}
+  alignment={alignment}
+  sectionHeight={sectionHeight}
+  accentIntensity={accentIntensity}
+  starDensity={starDensity}
+  overlayMode={overlayMode}
+  actNumber={5}
+  headingLevel="h2"
+  class:list={["constellation-section", className]}
+  accentColor="amber"
+>
+  <div class="constellation-bloom" aria-hidden="true">
+    <svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      {constellationLines.map(([a, b], i) => (
+        <line
+          x1={constellationStars[a].cx}
+          y1={constellationStars[a].cy}
+          x2={constellationStars[b].cx}
+          y2={constellationStars[b].cy}
+          stroke="rgba(251, 191, 36, 0.2)"
+          stroke-width="0.5"
+          class="constellation-line"
+          style={`transition-delay: ${0.3 + i * 0.06}s`}
+        />
+      ))}
+      {constellationStars.map((star, i) => (
+        <circle
+          cx={star.cx}
+          cy={star.cy}
+          r={star.r}
+          fill={i === 0 ? "#fbbf24" : "#fde68a"}
+          class="constellation-star"
+          style={`transition-delay: ${0.1 + i * 0.05}s`}
+        />
+      ))}
+    </svg>
+  </div>
+</ActBase>
+
+<script>
+  const section = document.querySelector('.constellation-section');
+  if (section) {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          section.classList.add('bloomed');
+        }
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(section);
+  }
+</script>
+
+<style>
+  @layer page-sections {
+    .constellation-bloom {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+
+      svg {
+        width: 100%;
+        height: 100%;
+      }
+    }
+
+    .constellation-star {
+      opacity: 0;
+      transform-origin: center;
+      transform: scale(0);
+      transition: opacity 0.8s ease, transform 0.8s var(--ac-ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+    }
+
+    .constellation-line {
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    :global(.constellation-section.bloomed) {
+      .constellation-star {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .constellation-line {
+        opacity: 1;
+      }
+    }
+
+    :global(.constellation-section) {
+      :global(.act-eyebrow) {
+        color: var(--amber-300);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .constellation-star,
+      .constellation-line {
+        transition: none;
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  }
+</style>

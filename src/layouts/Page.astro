@@ -24,6 +24,8 @@ type Props = {
   canonical?: string;
   mainNav?: Record<string, unknown>;
   footer?: Record<string, unknown>;
+  pageType?: "website" | "credits";
+  noindex?: boolean;
 };
 
 const {
@@ -35,6 +37,8 @@ const {
   canonical: canonicalProp,
   mainNav = mainNavData,
   footer = footerData,
+  pageType = "website",
+  noindex = false,
 } = Astro.props as Props;
 
 const title = frontmatter?.title ?? titleProp ?? "";
@@ -43,6 +47,7 @@ const keywords = frontmatter?.keywords ?? keywordsProp;
 const image = frontmatter?.image ?? imageProp;
 const canonical = frontmatter?.canonical ?? canonicalProp;
 const sections = frontmatter?.pageSections ?? [];
+const hasSlotContent = sections.length === 0;
 ---
 
 <Layout
@@ -51,6 +56,8 @@ const sections = frontmatter?.pageSections ?? [];
   keywords={keywords}
   image={image}
   canonical={canonical}
+  pageType={pageType}
+  noindex={noindex}
 >
   <MainNavigation {...mainNav} />
 
@@ -66,7 +73,41 @@ const sections = frontmatter?.pageSections ?? [];
         </div>
       )
     }
-    <slot />
+    {hasSlotContent ? (
+      <div class="page-content">
+        <slot />
+      </div>
+    ) : (
+      <slot />
+    )}
   </main>
   <Footer {...footer} />
 </Layout>
+
+<style>
+  .page-content {
+    max-width: 48rem;
+    margin-inline: auto;
+    padding-inline: var(--spacing-lg);
+    padding-block: var(--spacing-4xl);
+  }
+
+  .page-content :global(h2) {
+    color: var(--color-text-strong);
+    margin-block-start: var(--spacing-2xl);
+  }
+
+  .page-content :global(a) {
+    color: var(--color-link);
+  }
+
+  .page-content :global(a:hover) {
+    color: var(--color-link-hover);
+  }
+
+  .page-content :global(hr) {
+    border: none;
+    border-top: 1px solid var(--color-border-subtle);
+    margin-block: var(--spacing-2xl);
+  }
+</style>

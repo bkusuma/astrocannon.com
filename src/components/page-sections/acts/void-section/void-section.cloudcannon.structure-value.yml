@@ -1,0 +1,24 @@
+label: Void Section
+icon: moon
+description: "Act I — The Void. Dark opening with sparse stars."
+value:
+  _component: page-sections/acts/void-section
+  eyebrow: Act I
+  heading: The Void
+  body: "<p>The dark was not empty. It was waiting.</p>"
+  alignment: center
+  sectionHeight: standard
+  accentIntensity: subtle
+  starDensity: sparse
+  overlayMode: none
+preview:
+  text:
+    - Void Section
+  subtext:
+    - key: heading
+  icon: moon
+picker_preview:
+  text: Void Section
+  subtext: "Act I — Dark opening with sparse stars."
+_inputs_from_glob:
+  - /src/components/page-sections/acts/void-section/void-section.cloudcannon.inputs.yml

@@ -1,7 +1,3 @@
-# vc docs
-PROMPT.mdSPECIFICATION.md
-REPLICATION.md
-
 # build output
 dist/
 
@@ -10,6 +6,7 @@ _docs/
 
 # generated types
 .astro/
+.claude/
 
 # dependencies
 node_modules/

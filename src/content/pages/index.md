@@ -1,160 +1,116 @@
 ---
 _schema: default
-title: Astro Component Starter
-description: Build fast, customizable Astro sites with a modern component starter that is easy to edit and maintain.
+title: "Astrocannon | A Cinematic Sci\u2011Fi Scroll Story"
+description: "Enter the void, awaken an ancient artifact, and watch a constellation ignite in this cinematic sci\u2011fi web story."
+_inputs:
+  pageSections:
+    comment: "The five acts of the Astrocannon story. Order is locked."
+    options:
+      allow_create: false
+      allow_delete: false
+      allow_reorder: false
 pageSections:
-  - _component: page-sections/heroes/hero-center
-    eyebrow:
-    heading: The Astro Component Starter for building any site
-    subtext: >-
-      Built on web fundamentals. Easy to customize, fast to use, and simple to
-      maintain.
-    buttonSections:
-      - _component: building-blocks/core-elements/button
-        text: Explore Components
-        hideText: false
-        link: /component-docs/
-        iconName: ''
-        iconPosition: before
-        variant: primary
-        size: md
-      - _component: building-blocks/core-elements/button
-        text: View in GitHub
-        hideText: false
-        link: https://github.com/CloudCannon/astro-component-starter
-        iconName: ''
-        iconPosition: before
-        variant: secondary
-        size: md
-    colorScheme: inherit
-    backgroundColor: base
-  - _component: page-sections/features/feature-split
-    eyebrow: Built for Astro
-    heading: Fast, modern, and easy to work with
-    subtext: >-
-      The Component Starter takes full advantage of Astro's zero-JS-by-default
-      approach. You get fast pages, simple routing, and a component system that
-      stays easy to use as your site grows.
-    buttonSections: []
-    imageSource: /src/assets/images/component-docs/website-feature.svg
-    imageAlt: Website Feature
-    imageAspectRatio: none
-    imageRounded: false
-    reverse: false
-    colorScheme: inherit
-    backgroundColor: base
-  - _component: page-sections/features/feature-split
-    eyebrow: CloudCannon Ready
-    heading: Easy visual editing
-    subtext: >-
-      Every component is built to work seamlessly in CloudCannon's Visual
-      Editor. Developers can create and style custom Page Sections with Astro.
-      Editors can click, change, and rearrange content right on the page without
-      touching the code or guessing where anything lives.
-    buttonSections: []
-    imageSource: /src/assets/images/component-docs/website-split.svg
-    imageAlt: Website Split
-    imageAspectRatio: none
-    imageRounded: false
-    reverse: true
-    colorScheme: inherit
-    backgroundColor:
-    paddingVertical: lg
-  - _component: page-sections/features/feature-split
-    eyebrow: Performance
-    heading: Fast by architecture, not by accident
-    subtext: >-
-      Your components render to static HTML, keeping bundles lean and pages
-      instant. Your users get instant page loads. You get a modern developer
-      experience.
-    buttonSections: []
-    imageSource: /src/assets/images/component-docs/website-hero.svg
-    imageAlt: Website Hero
-    imageAspectRatio: none
-    imageRounded: false
-    reverse: false
-    colorScheme: inherit
-    backgroundColor: base
-  - _component: page-sections/features/feature-split
-    eyebrow: Documentation
-    heading: Every component, clearly documented
-    subtext: >-
-      Each component comes with straightforward docs, real examples, full
-      descriptions of every property, and clear guidance without having to dig
-      through source files.
-    buttonSections: []
-    imageSource: /src/assets/images/component-docs/website-documented.svg
-    imageAlt: Website Hero
-    imageAspectRatio: none
-    imageRounded: false
-    reverse: true
-    colorScheme: inherit
-    backgroundColor: base
-  - _component: page-sections/features/feature-grid
-    eyebrow: Principles
-    heading: Built for real-world web projects
-    subtext: No trends. No noise. Just reliability.
-    gap: xl
-    minItemWidth: 280
-    maxItemWidth: 360
-    features:
-      - title: Web fundamentals
-        description: >-
-          Semantic HTML. Lean CSS. JavaScript only when it's needed. The stack
-          is boring by design, and that’s exactly why it works.
-        iconName: cube
-        iconColor: blue
-      - title: Built for speed
-        description: >-
-          Static-rendered, minimal payloads, zero waste. Built to be extremely
-          fast from the first byte.
-        iconName: bolt
-        iconColor: yellow
-      - title: Everything just fits
-        description: >-
-          Simple, predictable components that play nice together. Build bigger
-          pieces without creating a maintenance mess.
-        iconName: puzzle-piece
-        iconColor: green
-      - title: Controlled editing
-        description: >-
-          Enough freedom for editors to move fast. Enough structure for
-          developers to sleep at night.
-        iconName: pencil
-        iconColor: purple
-      - title: Adaptable
-        description: >-
-          Purposefully plain styling. The whole component starter adapts to your
-          designs without a fight.
-        iconName: paint-brush
-        iconColor: pink
-    colorScheme: inherit
-    backgroundColor: surface
-    align: center
-  - _component: page-sections/ctas/cta-center
-    heading: Ready to start building?
-    subtext: >-
-      Browse the complete Astro Component Starter and see live examples of every
-      component in action. All components are ready to use in CloudCannon and
-      are fully customizable.
-    buttonSections:
-      - _component: building-blocks/core-elements/button
-        text: Explore Components
-        hideText: false
-        link: /component-docs/
-        iconName: ''
-        iconPosition: before
-        variant: primary
-        size: md
-      - _component: building-blocks/core-elements/button
-        text: View in GitHub
-        hideText: false
-        link: https://github.com/CloudCannon/astro-component-starter
-        iconName: ''
-        iconPosition: before
-        variant: tertiary
-        size: md
-    colorScheme: dark
-    backgroundColor: surface
-    rounded: false
+  - _component: page-sections/acts/void-section
+    eyebrow: Act I
+    heading: The Void
+    body: >-
+      <p>The dark was not empty. It was waiting.</p>
+
+      <p>Between one silent horizon and the next, whole ages passed without a signal,
+      a spark, or a name. The heavens held their breath. Nothing bridged the distance.
+      Nothing answered.</p>
+
+      <p>Then, far beneath the hush of unlit space, something older than memory stirred.</p>
+    alignment: center
+    sectionHeight: standard
+    accentIntensity: subtle
+    starDensity: sparse
+    overlayMode: none
+  - _component: page-sections/acts/discovery-section
+    eyebrow: Act II
+    heading: The Discovery
+    body: >-
+      <p>At first it appeared as a wound of geometry: a shape too deliberate
+      to be debris, too patient to be alive.</p>
+
+      <p>Buried in the drift was an instrument of impossible purpose. Not a weapon
+      in the crude sense. Not a machine for ruin. An engine for translation.
+      A vessel built to gather the loose pressure of the dark and turn it toward form.</p>
+
+      <p>It had slept so long the stars around it forgot their own beginning.</p>
+
+      <p>Yet its frame still held the logic of awakening: chambers aligned like vows,
+      rails set with ceremonial precision, a hollow core waiting for charge.
+      Every surface suggested the same ancient promise:</p>
+
+      <p><em>What is scattered can be drawn together.</em><br />
+      <em>What is silent can be made to sing.</em></p>
+    alignment: center
+    sectionHeight: tall
+    accentIntensity: medium
+    starDensity: sparse
+    overlayMode: vignette
+  - _component: page-sections/acts/ignition-section
+    eyebrow: Act III
+    heading: The Ignition
+    body: >-
+      <p>The first pulse arrived as a whisper of amber beneath the metal skin.</p>
+
+      <p>Then another.</p>
+
+      <p>Across the chamber, dormant channels opened in sequence, feeding the heart
+      of the artifact from a hidden lattice veiled behind the dark. The old engine
+      accepted the current without hunger or haste. Light ran through it as thought
+      runs through a sentence. The void, for the first time, answered back.</p>
+
+      <p>Color moved where only absence had lived.<br />
+      Heat bloomed where night had ruled unchallenged.<br />
+      The chamber became a sky in the act of inventing dawn.</p>
+    alignment: center
+    sectionHeight: tall
+    accentIntensity: intense
+    starDensity: dense
+    overlayMode: gradient-bottom
+  - _component: page-sections/acts/artifact-section
+    eyebrow: Act IV
+    heading: The Artifact
+    body: >-
+      <p>Now the artifact stands before you in full measure: awake, precise,
+      and unbearably calm.</p>
+
+      <p>Look closely. Nothing about it speaks of waste. Every line converges.
+      Every chamber serves the next. It is a machine built on the belief that
+      power reaches its highest form when it creates.</p>
+
+      <p>Turn it. Trace its frame. Follow the glow to its center.</p>
+
+      <p>This is not the end of the story.<br />
+      This is the proof that the story was always possible.</p>
+    alignment: center
+    sectionHeight: cinematic
+    accentIntensity: medium
+    starDensity: sparse
+    overlayMode: vignette
+  - _component: page-sections/acts/constellation-section
+    eyebrow: Act V
+    heading: The Constellation
+    body: >-
+      <p>When the firing sequence begins, there is no violence to it. Only release.</p>
+
+      <p>The gathered brilliance leaves the barrel in one continuous answer,
+      crossing the black and multiplying as it travels. One star becomes many.
+      Many become a pattern. A pattern becomes a sky dense with new positions,
+      new paths, new destinations.</p>
+
+      <p>Where there was distance, there is now relation.<br />
+      Where there was silence, there is now chorus.<br />
+      Where there was only dark, there is a constellation carrying its own
+      beginning outward.</p>
+
+      <p>And still it spreads.</p>
+    alignment: center
+    sectionHeight: tall
+    accentIntensity: intense
+    starDensity: overwhelming
+    overlayMode: none
 ---

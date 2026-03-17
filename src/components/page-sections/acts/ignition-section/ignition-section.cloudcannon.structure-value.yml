@@ -1,0 +1,24 @@
+label: Ignition Section
+icon: bolt
+description: "Act III — The Ignition. Amber energy surge with animated lines."
+value:
+  _component: page-sections/acts/ignition-section
+  eyebrow: Act III
+  heading: The Ignition
+  body: "<p>The first pulse arrived as a whisper of amber beneath the metal skin.</p>"
+  alignment: center
+  sectionHeight: tall
+  accentIntensity: intense
+  starDensity: dense
+  overlayMode: gradient-bottom
+preview:
+  text:
+    - Ignition Section
+  subtext:
+    - key: heading
+  icon: bolt
+picker_preview:
+  text: Ignition Section
+  subtext: "Act III — Amber energy surge with animated lines."
+_inputs_from_glob:
+  - /src/components/page-sections/acts/ignition-section/ignition-section.cloudcannon.inputs.yml

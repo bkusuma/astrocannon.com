@@ -10,18 +10,24 @@ export interface Props {
   keywords?: string[] | null;
   image?: string | null;
   canonical?: string | null;
+  pageType?: "website" | "credits";
+  noindex?: boolean;
 }
 
 const props = Astro.props;
 const formattedTitle = seoData.titleFormat.replace("{title}", props.title);
 const pageDescription = props.description || seoData.description;
 const pageImage = props.image || seoData.logoSource;
+const absoluteImage = pageImage.startsWith("http")
+  ? pageImage
+  : new URL(pageImage, seoData.url).href;
+const canonicalUrl = props.canonical || new URL(Astro.url.pathname, seoData.url).href;
 ---
 
 <!doctype html>
 <html
   lang="en"
-  data-theme="light"
+  data-theme="dark"
 >
   <head>
     <meta charset="UTF-8" />
@@ -33,10 +39,6 @@ const pageImage = props.image || seoData.logoSource;
       rel="icon"
       type="image/svg+xml"
       href="/favicon.svg"
-    />
-    <meta
-      name="generator"
-      content={Astro.generator}
     />
     <style is:inline>
       @layer reset, base, components, page-sections, utils, overrides;
@@ -60,27 +62,35 @@ const pageImage = props.image || seoData.logoSource;
     <SEO
       title={formattedTitle}
       description={pageDescription}
+      noindex={props.noindex || false}
+      nofollow={false}
       openGraph={{
         basic: {
           title: formattedTitle,
           type: "website",
-          image: pageImage,
+          image: absoluteImage,
         },
         optional: {
           description: pageDescription,
+          siteName: seoData.name,
+        },
+        image: {
+          alt: "The Astrocannon awakening in deep space, surrounded by amber energy and newborn stars.",
+          width: 1200,
+          height: 630,
         },
       }}
-      extend={{
-        link: [
-          {
-            rel: "canonical",
-            href: props.canonical || Astro.url.href,
-          },
-        ],
+      twitter={{
+        card: "summary_large_image",
+        title: formattedTitle,
+        description: pageDescription ?? undefined,
+        image: absoluteImage,
+        imageAlt: "The Astrocannon awakening in deep space, surrounded by amber energy and newborn stars.",
       }}
+      canonical={canonicalUrl}
     />
 
-    <StructuredData site={seoData} />
+    <StructuredData site={seoData} pageType={props.pageType} url={canonicalUrl} title={formattedTitle} description={pageDescription ?? seoData.description} />
 
     <link
       rel="sitemap"
@@ -95,9 +105,5 @@ const pageImage = props.image || seoData.logoSource;
     <div>
       <slot />
     </div>
-    <script>
-      import "@choctawnationofoklahoma/lite-vimeo";
-      import "@justinribeiro/lite-youtube";
-    </script>
   </body>
 </html>

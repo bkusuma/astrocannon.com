@@ -1,0 +1,126 @@
+---
+import ActBase from "../_ActBase.astro";
+
+const {
+  eyebrow = "",
+  heading = "",
+  body = "",
+  image,
+  alignment = "center",
+  sectionHeight = "tall",
+  accentIntensity = "intense",
+  starDensity = "dense",
+  overlayMode = "gradient-bottom",
+  useDefaultEditableBinding = false,
+  _component,
+  class: className,
+  ...htmlAttributes
+} = Astro.props;
+---
+
+<ActBase
+  eyebrow={eyebrow}
+  heading={heading}
+  body={body}
+  alignment={alignment}
+  sectionHeight={sectionHeight}
+  accentIntensity={accentIntensity}
+  starDensity={starDensity}
+  overlayMode={overlayMode}
+  actNumber={3}
+  headingLevel="h2"
+  class:list={["ignition-section", className]}
+  accentColor="amber"
+>
+  <div class="energy-lines" aria-hidden="true">
+    <div class="line line-1"></div>
+    <div class="line line-2"></div>
+    <div class="line line-3"></div>
+    <div class="line line-4"></div>
+    <div class="line line-5"></div>
+  </div>
+</ActBase>
+
+<script>
+  const section = document.querySelector('.ignition-section');
+  if (section) {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          section.classList.add('ignited');
+        }
+      },
+      { threshold: 0.3 }
+    );
+    observer.observe(section);
+  }
+</script>
+
+<style>
+  @layer page-sections {
+    .energy-lines {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .line {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        var(--amber-400) 20%,
+        var(--amber-500) 50%,
+        var(--amber-400) 80%,
+        transparent 100%
+      );
+      opacity: 0;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: opacity 0.8s, transform 1.6s var(--ac-ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+    }
+
+    .line-1 { top: 25%; transition-delay: 0s; }
+    .line-2 { top: 38%; transition-delay: 0.15s; }
+    .line-3 { top: 50%; height: 2px; transition-delay: 0.3s; }
+    .line-4 { top: 62%; transition-delay: 0.45s; }
+    .line-5 { top: 75%; transition-delay: 0.6s; }
+
+    :global(.ignition-section.ignited) .line {
+      opacity: 0.6;
+      transform: scaleX(1);
+    }
+
+    :global(.ignition-section.ignited) .line-3 {
+      opacity: 0.9;
+    }
+
+    :global(.ignition-section) {
+      :global(.act-accent) {
+        transition: opacity 1.2s ease;
+      }
+    }
+
+    :global(.ignition-section.ignited) {
+      :global(.act-accent) {
+        opacity: var(--accent-intensity, 0.6);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .line {
+        transition: none;
+      }
+
+      :global(.ignition-section) .line {
+        opacity: 0.4;
+        transform: scaleX(1);
+      }
+    }
+  }
+</style>

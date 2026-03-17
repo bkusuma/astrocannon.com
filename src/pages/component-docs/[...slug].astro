@@ -41,7 +41,7 @@ const { Content } = isDisabled ? { Content: null } : await render(page);
 
 {
   isDisabled ? (
-    <Page frontmatter={{ title: "Component Docs" }}>
+    <Page frontmatter={{ title: "Component Docs" }} noindex={true}>
       <section class="component-docs-disabled">
         <h1>Component Docs Available in Local Development</h1>
         <p>

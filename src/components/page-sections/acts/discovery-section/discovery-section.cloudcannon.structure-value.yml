@@ -1,0 +1,24 @@
+label: Discovery Section
+icon: magnifying-glass
+description: "Act II — The Discovery. Geometric silhouette with scanlines."
+value:
+  _component: page-sections/acts/discovery-section
+  eyebrow: Act II
+  heading: The Discovery
+  body: "<p>At first it appeared as a wound of geometry.</p>"
+  alignment: center
+  sectionHeight: tall
+  accentIntensity: medium
+  starDensity: sparse
+  overlayMode: vignette
+preview:
+  text:
+    - Discovery Section
+  subtext:
+    - key: heading
+  icon: magnifying-glass
+picker_preview:
+  text: Discovery Section
+  subtext: "Act II — Geometric silhouette with scanlines."
+_inputs_from_glob:
+  - /src/components/page-sections/acts/discovery-section/discovery-section.cloudcannon.inputs.yml

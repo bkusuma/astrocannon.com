@@ -1,8 +1,8 @@
 {
-  "name": "Astro Component Starter",
-  "url": "https://example.com",
-  "description": "",
-  "logoSource": "/images/logo.svg",
-  "titleFormat": "{title} | Astro Component Starter",
-  "twitterHandle": "@yourusername"
+  "name": "Astrocannon",
+  "url": "https://astrocannon.com",
+  "description": "Enter the void, awaken an ancient artifact, and watch a constellation ignite in this cinematic sci-fi web story.",
+  "logoSource": "/images/astrocannon-og.jpg",
+  "titleFormat": "{title}",
+  "twitterHandle": ""
 }

@@ -1,0 +1,85 @@
+eyebrow:
+  type: text
+  comment: Short label above the heading (e.g., "Act II").
+heading:
+  type: text
+  comment: Main heading for the Discovery act.
+body:
+  type: markdown
+  comment: Narrative body text for the Discovery act.
+  options:
+    blockquote: false
+    bold: true
+    italic: true
+    link: false
+    strike: false
+    subscript: false
+    superscript: false
+    underline: false
+    bulletedlist: false
+    numberedlist: false
+image:
+  type: image
+  comment: Optional still image for this act.
+  options:
+    paths:
+      uploads: src/assets/images
+alignment:
+  type: select
+  comment: Text alignment within the section.
+  options:
+    values:
+      - id: left
+        name: Left
+      - id: center
+        name: Center
+      - id: right
+        name: Right
+sectionHeight:
+  type: select
+  comment: Vertical height of this act section.
+  options:
+    values:
+      - id: standard
+        name: Standard (100vh)
+      - id: tall
+        name: Tall (140vh)
+      - id: cinematic
+        name: Cinematic (180vh)
+accentIntensity:
+  type: select
+  comment: Strength of the ambient glow effect.
+  options:
+    values:
+      - id: subtle
+        name: Subtle
+      - id: medium
+        name: Medium
+      - id: intense
+        name: Intense
+starDensity:
+  type: select
+  comment: Number of background stars rendered.
+  options:
+    values:
+      - id: none
+        name: None
+      - id: sparse
+        name: Sparse
+      - id: dense
+        name: Dense
+      - id: overwhelming
+        name: Overwhelming
+overlayMode:
+  type: select
+  comment: Dark overlay effect over the background.
+  options:
+    values:
+      - id: none
+        name: None
+      - id: vignette
+        name: Vignette
+      - id: gradient-top
+        name: Gradient Top
+      - id: gradient-bottom
+        name: Gradient Bottom

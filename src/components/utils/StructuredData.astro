@@ -6,21 +6,72 @@ export interface Props {
     logoSource: string;
     description: string;
   };
+  pageType?: "website" | "credits";
+  url?: string;
+  title?: string;
+  description?: string;
 }
 
-const { site } = Astro.props;
+const { site, pageType = "website", url, title, description } = Astro.props;
 
-const structuredData: Record<string, any> = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: site.name,
-  url: site.url,
-  logo: site.url + site.logoSource,
-  description: site.description,
-};
+const schemas: Record<string, unknown>[] = [];
+
+if (pageType === "website") {
+  schemas.push({
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: site.name,
+    url: site.url,
+    description: site.description,
+  });
+  schemas.push({
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: title || site.name,
+    url: url || site.url,
+    description: description || site.description,
+    genre: "interactive fiction",
+    keywords: "astrocannon, cinematic sci-fi, deep-space, interactive 3D artifact, constellation",
+  });
+}
+
+if (pageType === "credits") {
+  schemas.push({
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: title || "Credits",
+    url: url,
+    description: description,
+    isPartOf: {
+      "@type": "WebSite",
+      name: site.name,
+      url: site.url,
+    },
+  });
+  schemas.push({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: site.url,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Credits",
+        item: url,
+      },
+    ],
+  });
+}
 ---
 
-<script
-  type="application/ld+json"
-  set:html={JSON.stringify(structuredData)}
-/>
+{schemas.map((schema) => (
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify(schema)}
+  />
+))}

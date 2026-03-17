@@ -14,12 +14,10 @@ export async function getStaticPaths() {
   return pages
     .filter((page) => {
       const slug = page.id.replace(/index$/, "");
-
       return slug !== "blog";
     })
     .map((page) => {
       const slug = page.id.replace(/index$/, "");
-
       if (slug.length === 0) return { params: { slug: undefined }, props: { page } };
       return { params: { slug }, props: { page } };
     });
@@ -27,12 +25,16 @@ export async function getStaticPaths() {
 
 const { page } = Astro.props;
 const { Content } = await render(page);
+
+const isCredits = page.id === "credits";
+const pageType = isCredits ? "credits" : "website";
 ---
 
 <Page
   frontmatter={page.data}
   mainNav={mainNavData}
   footer={footerData}
+  pageType={pageType}
 >
   <Content />
 </Page>

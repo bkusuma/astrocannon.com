@@ -1,0 +1,24 @@
+label: Constellation Section
+icon: sparkles
+description: "Act V — The Constellation. Star bloom animation finale."
+value:
+  _component: page-sections/acts/constellation-section
+  eyebrow: Act V
+  heading: The Constellation
+  body: "<p>When the firing sequence begins, there is no violence to it. Only release.</p>"
+  alignment: center
+  sectionHeight: tall
+  accentIntensity: intense
+  starDensity: overwhelming
+  overlayMode: none
+preview:
+  text:
+    - Constellation Section
+  subtext:
+    - key: heading
+  icon: sparkles
+picker_preview:
+  text: Constellation Section
+  subtext: "Act V — Star bloom animation finale."
+_inputs_from_glob:
+  - /src/components/page-sections/acts/constellation-section/constellation-section.cloudcannon.inputs.yml
