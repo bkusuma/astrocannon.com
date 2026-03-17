@@ -21,7 +21,7 @@ const {
 ---
 
 <footer
-  class="footer"
+  class="footer reveal-on-scroll reveal-fade"
   {...htmlAttributes}
 >
   <CustomSection
@@ -32,12 +32,18 @@ const {
   >
     <div class="footer-content">
       <div class="content-container">
-        <Image
-          source={logoSource}
-          alt={logoAlt}
-          class="footer-logo"
-          useDefaultEditableBinding={false}
-        />
+        <a href="/" class="logo-link">
+          {logoSource ? (
+            <Image
+              source={logoSource}
+              alt={logoAlt}
+              class="footer-logo"
+              useDefaultEditableBinding={false}
+            />
+          ) : (
+            <span class="text-logo">ASTROCANNON</span>
+          )}
+        </a>
       </div>
       <div class="content-container">
         <Bar
@@ -132,6 +138,32 @@ const {
             margin: 0;
           }
         }
+      }
+
+      .text-logo {
+        color: var(--color-text-strong);
+        font-family: var(--font-headings);
+        font-size: var(--font-size-md);
+        font-weight: var(--font-weight-bold);
+        letter-spacing: 0.3em;
+        text-decoration: none;
+        display: block;
+        text-align: center;
+        margin-bottom: var(--spacing-md);
+        transition: color var(--animation-normal) ease-in-out;
+
+        @container (min-width: 600px) {
+          text-align: start;
+          margin-bottom: 0;
+        }
+
+        &:hover {
+          color: var(--color-brand);
+        }
+      }
+
+      .logo-link {
+        text-decoration: none;
       }
 
       :global(.bar) :global(.bar-list) {

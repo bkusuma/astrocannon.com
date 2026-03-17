@@ -75,14 +75,18 @@ function createNavItemData(item, level, parentGroupId) {
   <div class="mobile-header">
     <div class="mobile-logo">
       <slot name="logo">
-        <Image
-          source={logoSource}
-          alt={logoAlt || "Logo"}
-          width={120}
-          height={48}
-          class="mobile-logo-image"
-          useDefaultEditableBinding={false}
-        />
+        {logoSource ? (
+          <Image
+            source={logoSource}
+            alt={logoAlt || "Logo"}
+            width={120}
+            height={48}
+            class="mobile-logo-image"
+            useDefaultEditableBinding={false}
+          />
+        ) : (
+          <span class="text-logo">ASTROCANNON</span>
+        )}
       </slot>
     </div>
     <label
@@ -284,14 +288,16 @@ function createNavItemData(item, level, parentGroupId) {
       function handleNavToggle(isOpen) {
         if (isOpen) {
           nav.setAttribute("aria-hidden", "false");
+          nav.style.visibility = "visible";
           nav.style.transform = "translateX(0)";
           document.body.style.overflow = "hidden";
-          nav.querySelector(".mobile-close")?.focus();
+          (nav.querySelector(".mobile-close") as HTMLElement)?.focus();
         } else {
           nav.setAttribute("aria-hidden", "true");
+          nav.style.visibility = "hidden";
           nav.style.transform = "translateX(-100%)";
           document.body.style.overflow = "";
-          hamburger?.focus();
+          (hamburger as HTMLElement)?.focus();
         }
       }
 
@@ -332,8 +338,11 @@ function createNavItemData(item, level, parentGroupId) {
 
       // Handle toggle state changes
       if (toggle) {
+        // Set initial state
+        handleNavToggle((toggle as HTMLInputElement).checked);
+
         toggle.addEventListener("change", (e) => {
-          handleNavToggle(e.target.checked);
+          handleNavToggle((e.target as HTMLInputElement).checked);
         });
       }
 
@@ -431,6 +440,21 @@ function createNavItemData(item, level, parentGroupId) {
             max-height: 3em;
             max-width: min(20em, 100%);
             width: auto;
+          }
+
+          .text-logo {
+            color: var(--color-text-strong);
+            font-family: var(--font-headings);
+            font-size: var(--font-size-md);
+            font-weight: var(--font-weight-bold);
+            letter-spacing: 0.3em;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: color var(--animation-normal) ease-in-out;
+
+            &:hover {
+              color: var(--color-brand);
+            }
           }
         }
       }

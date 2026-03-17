@@ -56,6 +56,7 @@ if (!_component && !hasText && !hasSlotContent && !hasIcon) return;
     <Icon
       name={iconName}
       size="none"
+      aria-hidden="true"
     />
     {
       !hideText && (
@@ -86,8 +87,8 @@ if (!_component && !hasText && !hasSlotContent && !hasIcon) return;
         font-weight: var(--font-weight-semibold);
         gap: 0.15em;
         justify-content: center;
-        min-height: 10px;
-        min-width: 10px;
+        min-height: 44px; /* Touch target adaptation */
+        min-width: 44px;  /* Touch target adaptation */
         padding-block: var(--spacing-em-sm);
         padding-inline: var(--spacing-em-sm);
         text-align: center;

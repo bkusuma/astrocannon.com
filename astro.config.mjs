@@ -1,5 +1,4 @@
 import sitemap from "@astrojs/sitemap";
-import react from "@astrojs/react";
 import editableRegions from "@cloudcannon/editable-regions/astro-integration";
 import icon from "astro-icon";
 import { defineConfig } from "astro/config";
@@ -13,9 +12,6 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // https://astro.build/config
 export default defineConfig({
   site: "https://astrocannon.com",
-  build: {
-    inlineStylesheets: "always",
-  },
   devToolbar: {
     enabled: false,
   },
@@ -52,7 +48,6 @@ export default defineConfig({
         },
       },
     },
-    react(),
     editableRegions(),
     icon({
       iconDir: path.resolve(__dirname, "src/icons"),

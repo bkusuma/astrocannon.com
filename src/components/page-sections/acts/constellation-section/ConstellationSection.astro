@@ -63,7 +63,7 @@ const constellationLines = [
   class:list={["constellation-section", className]}
   accentColor="amber"
 >
-  <div class="constellation-bloom" aria-hidden="true">
+  <div class="constellation-bloom reveal-on-scroll" aria-hidden="true">
     <svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
       {constellationLines.map(([a, b], i) => (
         <line
@@ -71,7 +71,7 @@ const constellationLines = [
           y1={constellationStars[a].cy}
           x2={constellationStars[b].cx}
           y2={constellationStars[b].cy}
-          stroke="rgba(251, 191, 36, 0.2)"
+          stroke="var(--color-brand-subtle, rgba(251, 191, 36, 0.2))"
           stroke-width="0.5"
           class="constellation-line"
           style={`transition-delay: ${0.3 + i * 0.06}s`}
@@ -91,21 +91,6 @@ const constellationLines = [
   </div>
 </ActBase>
 
-<script>
-  const section = document.querySelector('.constellation-section');
-  if (section) {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          section.classList.add('bloomed');
-        }
-      },
-      { threshold: 0.2 }
-    );
-    observer.observe(section);
-  }
-</script>
-
 <style>
   @layer page-sections {
     .constellation-bloom {
@@ -113,6 +98,7 @@ const constellationLines = [
       inset: 0;
       z-index: 1;
       pointer-events: none;
+      opacity: 1; /* Wrapper is present, elements inside animate */
 
       svg {
         width: 100%;
@@ -124,7 +110,7 @@ const constellationLines = [
       opacity: 0;
       transform-origin: center;
       transform: scale(0);
-      transition: opacity 0.8s ease, transform 0.8s var(--ac-ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+      transition: opacity 0.8s ease, transform 0.8s var(--ac-ease-out);
     }
 
     .constellation-line {
@@ -132,15 +118,21 @@ const constellationLines = [
       transition: opacity 1s ease;
     }
 
-    :global(.constellation-section.bloomed) {
+    .constellation-bloom.is-visible {
       .constellation-star {
         opacity: 1;
         transform: scale(1);
+        animation: star-twinkle 4s ease-in-out infinite;
       }
 
       .constellation-line {
         opacity: 1;
       }
+    }
+
+    @keyframes star-twinkle {
+      0%, 100% { opacity: 1; filter: brightness(1); }
+      50% { opacity: 0.7; filter: brightness(1.3); }
     }
 
     :global(.constellation-section) {

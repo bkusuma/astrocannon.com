@@ -40,13 +40,17 @@ const mobileNavData = [
   {...htmlAttributes}
   useDefaultEditableBinding={false}
 >
-  <a href="/">
-    <Image
-      source={logoSource}
-      class="main-nav-logo"
-      alt={logoAlt}
-      useDefaultEditableBinding={false}
-    />
+  <a href="/" class="logo-link">
+    {logoSource ? (
+      <Image
+        source={logoSource}
+        class="main-nav-logo"
+        alt={logoAlt}
+        useDefaultEditableBinding={false}
+      />
+    ) : (
+      <span class="text-logo">ASTROCANNON</span>
+    )}
   </a>
   <div class="nav-end">
     <Bar
@@ -74,11 +78,20 @@ const mobileNavData = [
 <style is:global>
   @layer page-sections {
     .main-nav {
-      background-color: var(--color-bg);
-      padding-block: var(--spacing-md);
-      position: sticky;
+      background-color: transparent;
+      padding-block: var(--spacing-lg);
+      position: absolute;
       top: 0;
+      left: 0;
+      width: 100%;
       z-index: var(--layer-2);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(8px);
+
+      /* Adjust padding for cinematic scale */
+      @media (min-width: 1024px) {
+        padding-block: var(--spacing-xl);
+      }
 
       .desktop-main-nav,
       .desktop-button-group.button-group {
@@ -89,6 +102,25 @@ const mobileNavData = [
 
       .main-nav-logo {
         margin-top: 0 !important;
+      }
+
+      .text-logo {
+        color: var(--color-text-strong);
+        font-family: var(--font-headings);
+        font-size: var(--font-size-lg);
+        font-weight: var(--font-weight-bold);
+        letter-spacing: 0.3em;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: color var(--animation-normal) ease-in-out;
+
+        &:hover {
+          color: var(--color-brand);
+        }
+      }
+
+      .logo-link {
+        text-decoration: none;
       }
 
       .nav-hamburger.mobile-button {

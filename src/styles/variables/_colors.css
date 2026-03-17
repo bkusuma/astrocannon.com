@@ -1,10 +1,10 @@
 :where(:root) {
-  /* Deep space foundations */
-  --space-black: #050507;
-  --space-deep: #0a0a0f;
-  --space-surface: #0f0f17;
-  --space-elevated: #16161f;
-  --space-muted: #1e1e2a;
+  /* Deep space foundations — tinted with subtle midnight blue for cinematic depth */
+  --space-black: #050508;
+  --space-deep: #0a0a12;
+  --space-surface: #0f0f1a;
+  --space-elevated: #161624;
+  --space-muted: #1e1e30;
 
   /* Grays — cool-tinted for dark backgrounds */
   --gray-0: #fafafa;

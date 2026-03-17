@@ -47,6 +47,7 @@ const intensityValue = {
 ---
 
 <section
+  id={`act-${actNumber}`}
   class:list={[
     "act-section",
     `act-${actNumber}`,
@@ -59,7 +60,7 @@ const intensityValue = {
   aria-label={heading || `Act ${actNumber}`}
   style={`--accent-intensity: ${intensityValue}; --star-count: ${starCount};`}
 >
-  <div class="act-stars" aria-hidden="true">
+  <div class="act-stars reveal-on-scroll reveal-fade reveal-scale-up" aria-hidden="true">
     <svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
       {Array.from({ length: starCount }, (_, i) => {
         const x = ((i * 997 + 127) % 1000);
@@ -73,19 +74,40 @@ const intensityValue = {
 
   <div class="act-overlay" aria-hidden="true"></div>
 
-  <div class="act-accent" aria-hidden="true"></div>
+  <div class="act-accent reveal-on-scroll reveal-fade" aria-hidden="true"></div>
 
-  <div class="act-content">
+  <div class="act-content reveal-on-scroll reveal-slide-up reveal-stagger">
     {eyebrow && (
-      <p class="act-eyebrow" data-prop="eyebrow">{eyebrow}</p>
+      <p class="act-eyebrow truncate" data-prop="eyebrow">{eyebrow}</p>
     )}
-    <HeadingTag class="act-heading" data-prop="heading">
+    <HeadingTag class="act-heading wrap" data-prop="heading">
       {heading}
     </HeadingTag>
     {body && (
-      <div class="act-body" data-prop="body" set:html={body} />
+      <div class="act-body wrap" data-prop="body" set:html={body} />
     )}
     <slot />
+  </div>
+
+  {actNumber === 1 && (
+    <div class="scroll-cue reveal-on-scroll reveal-fade" aria-hidden="true">
+      <span class="cue-text">Scroll to Begin</span>
+      <div class="cue-line"></div>
+    </div>
+  )}
+
+  {actNumber > 1 && actNumber < 5 && (
+    <div class="scroll-cue next-act reveal-on-scroll reveal-fade" aria-hidden="true">
+      <span class="cue-text">Descend Deeper</span>
+      <div class="cue-line"></div>
+    </div>
+  )}
+
+  <div class="act-progress" aria-hidden="true">
+    <div class="progress-track">
+      <div class="progress-fill" style={`height: ${(actNumber / 5) * 100}%`}></div>
+    </div>
+    <span class="progress-number">0{actNumber}</span>
   </div>
 </section>
 
@@ -99,6 +121,10 @@ const intensityValue = {
       justify-content: center;
       background-color: var(--space-black);
       color: var(--gray-1);
+      
+      /* Rendering Performance Hardening */
+      content-visibility: auto;
+      contain-intrinsic-size: 100vh;
 
       &.height-standard {
         min-height: 100vh;
@@ -132,16 +158,19 @@ const intensityValue = {
       z-index: 1;
       pointer-events: none;
 
+      /* Darker overlays for readability */
+      background: radial-gradient(ellipse at center, transparent 20%, var(--space-black) 90%);
+
       .overlay-vignette & {
-        background: radial-gradient(ellipse at center, transparent 40%, var(--space-black) 100%);
+        background: radial-gradient(ellipse at center, transparent 20%, var(--space-black) 100%);
       }
 
       .overlay-gradient-top & {
-        background: linear-gradient(to bottom, var(--space-black) 0%, transparent 40%, transparent 100%);
+        background: linear-gradient(to bottom, var(--space-black) 0%, transparent 60%, transparent 100%);
       }
 
       .overlay-gradient-bottom & {
-        background: linear-gradient(to top, var(--space-black) 0%, transparent 40%, transparent 100%);
+        background: linear-gradient(to top, var(--space-black) 0%, transparent 60%, transparent 100%);
       }
     }
 
@@ -151,17 +180,18 @@ const intensityValue = {
       z-index: 1;
       pointer-events: none;
       opacity: var(--accent-intensity, 0.15);
+      filter: blur(40px); /* Soften the glow for readability */
 
       .accent-amber & {
-        background: radial-gradient(ellipse at 50% 60%, var(--amber-600), transparent 70%);
+        background: radial-gradient(ellipse at 50% 60%, var(--amber-900), transparent 80%);
       }
 
       .accent-cyan & {
-        background: radial-gradient(ellipse at 50% 60%, var(--cyan-700), transparent 70%);
+        background: radial-gradient(ellipse at 50% 60%, var(--cyan-950), transparent 80%);
       }
 
       .accent-violet & {
-        background: radial-gradient(ellipse at 50% 60%, var(--violet-700), transparent 70%);
+        background: radial-gradient(ellipse at 50% 60%, var(--violet-950), transparent 80%);
       }
     }
 
@@ -172,6 +202,9 @@ const intensityValue = {
       margin-inline: auto;
       padding-inline: var(--spacing-lg);
       padding-block: var(--spacing-4xl);
+
+      /* Global readability hardening */
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 
       .align-center & {
         text-align: center;
@@ -187,12 +220,14 @@ const intensityValue = {
     }
 
     .act-eyebrow {
+      font-family: var(--font-mono);
       font-size: var(--font-size-xs);
       font-weight: 600;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.3em;
       text-transform: uppercase;
-      color: var(--amber-400);
-      margin-block-end: var(--spacing-sm);
+      color: var(--color-brand);
+      margin-block-end: var(--spacing-md);
+      opacity: 0.8;
     }
 
     .act-heading {
@@ -208,7 +243,7 @@ const intensityValue = {
     .act-body {
       font-size: var(--font-size-lg);
       line-height: 1.7;
-      color: var(--gray-3);
+      color: var(--gray-2);
       max-width: 38rem;
 
       .align-center & {
@@ -224,13 +259,90 @@ const intensityValue = {
       }
     }
 
-    @media (width < 640px) {
-      .act-heading {
-        font-size: var(--font-size-heading-xl);
+    /* Narrative UI: Scroll Cues */
+    .scroll-cue {
+      position: absolute;
+      bottom: var(--spacing-xl);
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--spacing-sm);
+      z-index: 3;
+      pointer-events: none;
+      transition: transform var(--ac-duration-medium) var(--ac-ease-out);
+
+      &.next-act {
+        opacity: 0.4;
+        bottom: var(--spacing-lg);
       }
 
-      .act-body {
-        font-size: var(--font-size-md);
+      .cue-text {
+        font-family: var(--font-mono);
+        font-size: 0.625rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--color-brand-muted);
+        text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+      }
+
+      .cue-line {
+        width: 1px;
+        height: 3rem;
+        background: linear-gradient(to bottom, var(--color-brand-subtle), transparent);
+        animation: cue-slide 3s var(--ac-ease-in-out) infinite;
+      }
+    }
+
+    @keyframes cue-slide {
+      0% { transform: scaleY(0); transform-origin: top; opacity: 0; }
+      30% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+      60% { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+    }
+
+    /* Narrative UI: Progress Indicator */
+    .act-progress {
+      position: absolute;
+      right: var(--spacing-xl);
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--spacing-md);
+      z-index: 3;
+
+      .progress-track {
+        width: 1px;
+        height: 100px;
+        background: rgba(255, 255, 255, 0.1);
+        position: relative;
+      }
+
+      .progress-fill {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: var(--color-brand);
+        box-shadow: 0 0 10px var(--color-brand-muted);
+        transition: height 1s var(--ac-ease-out);
+      }
+
+      .progress-number {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--color-brand-muted);
+        writing-mode: vertical-rl;
+        letter-spacing: 0.1em;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .act-progress {
+        display: none; /* Hide progress on small mobile to avoid clutter */
       }
     }
   }

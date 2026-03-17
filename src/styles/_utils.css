@@ -10,4 +10,70 @@
     white-space: nowrap;
     width: 1px;
   }
+
+  /* Cinematic Reveal Utilities — Triggered by .is-visible from ScrollObserver */
+  .reveal-on-scroll {
+    opacity: 0;
+    transition-property: opacity, transform;
+    transition-duration: var(--ac-duration-slow);
+    transition-timing-function: var(--ac-ease-out);
+    will-change: opacity, transform;
+
+    &.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .reveal-fade {
+    transform: none;
+  }
+
+  .reveal-slide-up {
+    transform: translateY(2rem);
+  }
+
+  .reveal-scale-up {
+    transform: scale(0.95);
+  }
+
+  /* Stagger delays for children */
+  .reveal-stagger > * {
+    &:nth-child(1) { transition-delay: 0.1s; }
+    &:nth-child(2) { transition-delay: 0.2s; }
+    &:nth-child(3) { transition-delay: 0.3s; }
+    &:nth-child(4) { transition-delay: 0.4s; }
+    &:nth-child(5) { transition-delay: 0.5s; }
+  }
+
+  /* Hardening: Text Overflow & Wrapping */
+  .truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .line-clamp {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .wrap {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  /* Hardening: Flex/Grid Overflow Prevention */
+  .flex-item-safe {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .grid-item-safe {
+    min-width: 0;
+    min-height: 0;
+  }
 }

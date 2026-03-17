@@ -8,19 +8,20 @@ const mobileNavData = await generateNavData(navData);
 ---
 
 <div class="library-mobile-nav">
-  <Icon
-    name="library/logo"
-    size="none"
-    class="sidebar-logo"
-  />
+  <span class="text-logo">ASTROCANNON</span>
   <Mobile navData={mobileNavData}>
     <span slot="logo">
-      <Icon
-        name="library/logo"
-        size="none"
-        class="component-docs-sidebar-logo"
-        style="height: 35px; width: auto;"
-      />
+      <span class="text-logo">ASTROCANNON</span>
     </span>
   </Mobile>
 </div>
+
+<style>
+  .text-logo {
+    color: var(--color-text-strong);
+    font-family: var(--font-headings);
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.2em;
+  }
+</style>

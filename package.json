@@ -32,13 +32,12 @@
     "format:fix": "prettier --write ."
   },
   "dependencies": {
-    "@astrojs/mdx": "^5.0.0-beta.11",
-    "@astrojs/react": "^5.0.0",
+    "@astrojs/mdx": "^5.0.1",
     "@astrojs/sitemap": "^3.7.1",
     "@cloudcannon/editable-regions": "^0.0.12",
     "@google/model-viewer": "^4.2.0",
     "@types/js-yaml": "^4.0.9",
-    "astro": "^6.0.1",
+    "astro": "^6.0.5",
     "astro-icon": "^1.1.5",
     "astro-seo": "^1.1.0",
     "embla-carousel": "^8.6.0",
@@ -50,8 +49,6 @@
     "jszip": "^3.10.1",
     "lightningcss": "^1.32.0",
     "markdown-it": "^14.1.1",
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4",
     "sharp": "^0.34.5",
     "shiki": "^4.0.2",
     "zod": "^4.3.6"
@@ -68,6 +65,8 @@
     "jsonc-eslint-parser": "^3.1.0",
     "prettier": "^3.8.1",
     "prettier-plugin-astro": "^0.14.1",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
     "stylelint": "^17.4.0",
     "stylelint-config-standard": "^40.0.0",
     "stylelint-order": "^8.0.0",

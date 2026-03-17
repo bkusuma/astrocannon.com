@@ -10,11 +10,7 @@ const sideNavData = await generateNavData(navData);
 
 <div class="library-sidebar">
   <div class="sidebar-logo-container">
-    <Icon
-      name="library/logo"
-      size="none"
-      class="sidebar-logo"
-    />
+    <span class="text-logo">ASTROCANNON</span>
     <Button
       variant="ghost"
       size="sm"
@@ -33,15 +29,14 @@ const sideNavData = await generateNavData(navData);
     display: flex;
     justify-content: space-between;
     margin-top: 5px;
+    gap: var(--spacing-md);
 
-    .icon {
-      flex: 1;
-      max-width: 138px;
-
-      svg {
-        height: 100%;
-        width: 100%;
-      }
+    .text-logo {
+      color: var(--color-text-strong);
+      font-family: var(--font-headings);
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-bold);
+      letter-spacing: 0.2em;
     }
   }
 </style>

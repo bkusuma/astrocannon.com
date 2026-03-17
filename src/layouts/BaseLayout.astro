@@ -1,5 +1,6 @@
 ---
 import StructuredData from "@components/utils/StructuredData.astro";
+import ScrollObserver from "@components/utils/ScrollObserver.astro";
 import seoData from "@data/seo.json";
 import "@styles/style.css";
 import { SEO } from "astro-seo";
@@ -27,6 +28,7 @@ const canonicalUrl = props.canonical || new URL(Astro.url.pathname, seoData.url)
 <!doctype html>
 <html
   lang="en"
+  dir="auto"
   data-theme="dark"
 >
   <head>
@@ -99,9 +101,12 @@ const canonicalUrl = props.canonical || new URL(Astro.url.pathname, seoData.url)
       href="/sitemap-index.xml"
     />
 
+    <ScrollObserver />
+
     <slot name="head" />
   </head>
   <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
     <div>
       <slot />
     </div>

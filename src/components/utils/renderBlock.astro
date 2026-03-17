@@ -10,7 +10,7 @@ export interface Props {
 type AstroComponent = (_props: Record<string, unknown>) => unknown;
 
 const components: Record<string, AstroComponent> = {};
-const componentImports = import.meta.glob("../**/*.{jsx,astro}", {
+const componentImports = import.meta.glob(["../page-sections/acts/**/*.{jsx,astro}", "../page-sections/builders/**/*.{jsx,astro}"], {
   eager: true,
 });
 

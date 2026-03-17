@@ -3,7 +3,7 @@ title: 'Footer'
 spacing: 'top'
 blocks:
   _component: 'navigation/footer'
-  logoSource: /images/logo.svg
+  logoSource: ''
   logoAlt: Logo
   links:
     - name: 'Home'

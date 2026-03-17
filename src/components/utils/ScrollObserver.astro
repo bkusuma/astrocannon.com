@@ -1,0 +1,38 @@
+---
+/**
+ * ScrollObserver.astro
+ *
+ * A lightweight, "Zero JS" (native API) component that initializes an
+ * Intersection Observer to trigger cinematic reveal animations.
+ */
+---
+
+<script>
+  function initScrollObserver() {
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          // Once visible, we can stop observing to save resources
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    // Targets elements with the reveal class
+    const targets = document.querySelectorAll('.reveal-on-scroll');
+    targets.forEach((target) => observer.observe(target));
+  }
+
+  // Initialize on first load
+  initScrollObserver();
+
+  // Re-initialize for Astro View Transitions if enabled
+  document.addEventListener('astro:page-load', initScrollObserver);
+</script>

@@ -29,4 +29,4 @@ The cannon model was optimized for web delivery to minimize transfer size while 
 
 ---
 
-[Return home](/)
+[Initialize Main Sequence (Return Home)](/)

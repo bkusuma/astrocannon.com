@@ -1,17 +1,25 @@
 {
-  "logoSource": "/images/logo.svg",
+  "logoSource": "",
   "logoAlt": "Astrocannon",
   "navData": [
     {
       "name": "Home",
-      "path": "/",
-      "children": []
+      "path": "/"
+    },
+    {
+      "name": "Chapters",
+      "path": "#",
+      "children": [
+        { "name": "Act I: The Void", "path": "/#act-1" },
+        { "name": "Act II: Discovery", "path": "/#act-2" },
+        { "name": "Act III: Ignition", "path": "/#act-3" },
+        { "name": "Act IV: Artifact", "path": "/#act-4" },
+        { "name": "Act V: Constellation", "path": "/#act-5" }
+      ]
     },
     {
       "name": "Credits",
-      "path": "/credits/",
-      "children": []
+      "path": "/credits/"
     }
-  ],
-  "buttonSections": []
+  ]
 }

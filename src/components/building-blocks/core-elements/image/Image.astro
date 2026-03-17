@@ -166,6 +166,7 @@ if (
           loading={priority ? "eager" : "lazy"}
           decoding={priority ? "sync" : "async"}
           fetchpriority={priority ? "high" : undefined}
+          onerror="this.style.opacity='0';"
           {...dataAttributes}
         />
       ) : (
@@ -178,6 +179,7 @@ if (
             fetchpriority={priority ? "high" : undefined}
             width={width}
             height={height}
+            onerror="this.style.opacity='0';"
             {...dataAttributes}
           />
         </picture>

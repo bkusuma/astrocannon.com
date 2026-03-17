@@ -32,7 +32,7 @@ const {
   class:list={["ignition-section", className]}
   accentColor="amber"
 >
-  <div class="energy-lines" aria-hidden="true">
+  <div class="energy-lines reveal-on-scroll" aria-hidden="true">
     <div class="line line-1"></div>
     <div class="line line-2"></div>
     <div class="line line-3"></div>
@@ -40,21 +40,6 @@ const {
     <div class="line line-5"></div>
   </div>
 </ActBase>
-
-<script>
-  const section = document.querySelector('.ignition-section');
-  if (section) {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          section.classList.add('ignited');
-        }
-      },
-      { threshold: 0.3 }
-    );
-    observer.observe(section);
-  }
-</script>
 
 <style>
   @layer page-sections {
@@ -64,6 +49,10 @@ const {
       z-index: 1;
       pointer-events: none;
       overflow: hidden;
+      opacity: 1;
+      /* Mask the lines so they are fainter in the center where text sits */
+      mask-image: radial-gradient(circle at center, transparent 10%, black 80%);
+      -webkit-mask-image: radial-gradient(circle at center, transparent 10%, black 80%);
     }
 
     .line {
@@ -74,30 +63,36 @@ const {
       background: linear-gradient(
         90deg,
         transparent 0%,
-        var(--amber-400) 20%,
-        var(--amber-500) 50%,
-        var(--amber-400) 80%,
+        var(--color-brand, var(--amber-400)) 20%,
+        var(--color-brand-muted, var(--amber-500)) 50%,
+        var(--color-brand, var(--amber-400)) 80%,
         transparent 100%
       );
       opacity: 0;
       transform: scaleX(0);
-      transform-origin: left;
-      transition: opacity 0.8s, transform 1.6s var(--ac-ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+      transform-origin: center;
+      transition: opacity 1.2s ease, transform 2s var(--ac-ease-out);
     }
 
-    .line-1 { top: 25%; transition-delay: 0s; }
-    .line-2 { top: 38%; transition-delay: 0.15s; }
-    .line-3 { top: 50%; height: 2px; transition-delay: 0.3s; }
-    .line-4 { top: 62%; transition-delay: 0.45s; }
-    .line-5 { top: 75%; transition-delay: 0.6s; }
+    .line-1 { top: 20%; transition-delay: 0.2s; }
+    .line-2 { top: 35%; transition-delay: 0.4s; }
+    .line-3 { top: 50%; height: 1px; transition-delay: 0.6s; opacity: 0.4; }
+    .line-4 { top: 65%; transition-delay: 0.8s; }
+    .line-5 { top: 80%; transition-delay: 1s; }
 
-    :global(.ignition-section.ignited) .line {
-      opacity: 0.6;
+    .energy-lines.is-visible .line {
+      opacity: 0.3; /* Subtler default */
       transform: scaleX(1);
     }
 
-    :global(.ignition-section.ignited) .line-3 {
-      opacity: 0.9;
+    .energy-lines.is-visible .line-3 {
+      opacity: 0.5;
+      animation: energy-pulse 6s ease-in-out infinite 3s;
+    }
+
+    @keyframes energy-pulse {
+      0%, 100% { opacity: 0.9; filter: brightness(1); }
+      50% { opacity: 1; filter: brightness(1.5) blur(1px); }
     }
 
     :global(.ignition-section) {

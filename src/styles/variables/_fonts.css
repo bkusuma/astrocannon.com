@@ -1,50 +1,39 @@
 :where(:root) {
+  /* Clean, modern system font stack — no external requests */
   --font-body:
-    -apple-system, blinkmacsystemfont, "Segoe UI", roboto, oxygen, ubuntu, cantarell,
-    "Helvetica Neue", sans-serif;
+    system-ui, -apple-system, blinkmacsystemfont, "Segoe UI", roboto,
+    oxygen, ubuntu, cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+
+  /* Headings use the same clean stack, styled for cinematic impact */
   --font-headings: var(--font-body);
 
-  --font-mono: menlo, consolas, monaco, adwaita mono, liberation mono, lucida console, monospace;
+  /* Precise mono stack for technical readouts and schematic data */
+  --font-mono:
+    "SFMono-Regular", menlo, monaco, consolas, "Liberation Mono",
+    "Courier New", monospace;
 
-  --font-size-xs: 0.75rem;
-  --font-size-sm: 0.875rem;
-  --font-size-md: 1rem;
-  --font-size-lg: 1.125rem;
-  --font-size-xl: 1.375rem;
-  --font-size-2xl: 1.625rem;
-  --font-size-3xl: 1.875rem;
-  --font-size-4xl: 2.25rem;
+  /* Typographic Scale — Optimized for large cinematic displays using fluid clamp() */
+  /* Formula: clamp(min_size, responsive_calc, max_size) */
+  --font-size-xs: clamp(0.625rem, 0.58rem + 0.23vw, 0.75rem);
+  --font-size-sm: clamp(0.75rem, 0.71rem + 0.23vw, 0.875rem);
+  --font-size-md: clamp(0.875rem, 0.83rem + 0.23vw, 1rem);
+  --font-size-lg: clamp(1rem, 0.95rem + 0.23vw, 1.125rem);
+  --font-size-xl: clamp(1.125rem, 1.03rem + 0.45vw, 1.375rem);
+  --font-size-2xl: clamp(1.375rem, 1.28rem + 0.45vw, 1.625rem);
+  --font-size-3xl: clamp(1.625rem, 1.53rem + 0.45vw, 1.875rem);
+  --font-size-4xl: clamp(1.875rem, 1.74rem + 0.68vw, 2.25rem);
 
-  --font-size-heading-xs: 1.125rem;
-  --font-size-heading-sm: 1.375rem;
-  --font-size-heading-md: 1.75rem;
-  --font-size-heading-lg: 2.25rem;
-  --font-size-heading-xl: 2.875rem;
-  --font-size-heading-2xl: 3.75rem;
-  --font-size-heading-3xl: 4.625rem;
-  --font-size-heading-4xl: 5.5rem;
+  --font-size-heading-xs: clamp(1rem, 0.95rem + 0.23vw, 1.125rem);
+  --font-size-heading-sm: clamp(1.25rem, 1.21rem + 0.23vw, 1.375rem);
+  --font-size-heading-md: clamp(1.5rem, 1.41rem + 0.45vw, 1.75rem);
+  --font-size-heading-lg: clamp(1.875rem, 1.74rem + 0.68vw, 2.25rem);
+  --font-size-heading-xl: clamp(2.375rem, 2.19rem + 0.91vw, 2.875rem);
+  --font-size-heading-2xl: clamp(3rem, 2.73rem + 1.36vw, 3.75rem);
+  --font-size-heading-3xl: clamp(3.75rem, 3.43rem + 1.59vw, 4.625rem);
+  --font-size-heading-4xl: clamp(4.25rem, 3.79rem + 2.27vw, 5.5rem);
 
+  --font-weight-light: 300;
   --font-weight-normal: 400;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
-
-  @media (width < 640px) {
-    --font-size-xs: 0.625rem;
-    --font-size-sm: 0.75rem;
-    --font-size-md: 0.875rem;
-    --font-size-lg: 1rem;
-    --font-size-xl: 1.125rem;
-    --font-size-2xl: 1.375rem;
-    --font-size-3xl: 1.625rem;
-    --font-size-4xl: 1.875rem;
-
-    --font-size-heading-xs: 1rem;
-    --font-size-heading-sm: 1.25rem;
-    --font-size-heading-md: 1.5rem;
-    --font-size-heading-lg: 1.875rem;
-    --font-size-heading-xl: 2.375rem;
-    --font-size-heading-2xl: 3rem;
-    --font-size-heading-3xl: 3.75rem;
-    --font-size-heading-4xl: 4.25rem;
-  }
 }

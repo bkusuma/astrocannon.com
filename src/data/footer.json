@@ -1,6 +1,7 @@
 {
-  "logoSource": "/images/logo.svg",
+  "logoSource": "",
   "logoAlt": "Astrocannon",
+  "footerText": "\"Astro Laser Cannon\" by KAI-M0ZZ4 — CC BY 4.0. Modified for web presentation. © 2026 Astrocannon.",
   "links": [
     {
       "name": "Home",
@@ -10,7 +11,5 @@
       "name": "Credits",
       "path": "/credits/"
     }
-  ],
-  "socials": [],
-  "footerText": "\"Astro Laser Cannon\" by KAI-M0ZZ4 — CC BY 4.0. Modified for web presentation. © 2026 Astrocannon."
+  ]
 }
