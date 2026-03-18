@@ -84,9 +84,10 @@ class ArtifactViewer extends HTMLElement {
           position: relative;
           aspect-ratio: 4 / 3;
           overflow: hidden;
-          border: 1px solid var(--color-brand-subtle, rgba(251, 191, 36, 0.15));
+          border: 1px solid var(--color-brand, #ffaa00);
           border-radius: var(--radius-sm, 4px);
-          background: var(--color-bg-surface, #0a0a0f);
+          background: var(--color-bg-surface, #1a1a1a);
+          box-shadow: 0 0 15px rgba(255, 170, 0, 0.15), inset 0 0 10px rgba(255, 170, 0, 0.05);
         }
 
         .schematic-overlay {

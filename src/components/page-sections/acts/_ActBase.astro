@@ -180,18 +180,21 @@ const intensityValue = {
       z-index: 1;
       pointer-events: none;
       opacity: var(--accent-intensity, 0.15);
-      filter: blur(40px); /* Soften the glow for readability */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      /* Removed expensive filter: blur */
 
       .accent-amber & {
-        background: radial-gradient(ellipse at 50% 60%, var(--amber-900), transparent 80%);
+        background-image: url('/images/glow-amber.webp');
       }
 
       .accent-cyan & {
-        background: radial-gradient(ellipse at 50% 60%, var(--cyan-950), transparent 80%);
+        background-image: url('/images/glow-cyan.webp');
       }
 
       .accent-violet & {
-        background: radial-gradient(ellipse at 50% 60%, var(--violet-950), transparent 80%);
+        background-image: url('/images/glow-violet.webp');
       }
     }
 

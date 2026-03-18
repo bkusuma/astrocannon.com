@@ -76,4 +76,80 @@
     min-width: 0;
     min-height: 0;
   }
+
+  /* Tactical Interface Utilities */
+  .tactical-border {
+    border: 1px solid var(--color-brand);
+    box-shadow: 0 0 15px rgba(255, 170, 0, 0.15), inset 0 0 10px rgba(255, 170, 0, 0.05);
+  }
+
+  .tactical-label {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--color-brand);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .tactical-heading {
+    font-weight: var(--font-weight-light);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .tactical-heading-outline {
+    font-weight: var(--font-weight-bold);
+    color: transparent;
+    -webkit-text-stroke: 1px var(--color-brand);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* Tactical Corner Brackets */
+  .tactical-brackets {
+    position: relative;
+  }
+
+  .tactical-brackets::before,
+  .tactical-brackets::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border: 1px solid var(--color-brand);
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .tactical-brackets::before {
+    top: -2px;
+    left: -2px;
+    border-right: none;
+    border-bottom: none;
+  }
+
+  .tactical-brackets::after {
+    bottom: -2px;
+    right: -2px;
+    border-left: none;
+    border-top: none;
+  }
+
+  /* Crosshair markers */
+  .tactical-crosshair {
+    position: relative;
+  }
+  .tactical-crosshair::before {
+    content: '+';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-mono);
+    color: var(--color-brand);
+    opacity: 0.3;
+    font-size: 2rem;
+    pointer-events: none;
+  }
 }
